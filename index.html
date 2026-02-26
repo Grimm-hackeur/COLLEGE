@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMPB - Collège Méthodiste de Puits-Blain</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            --primary-blue: #1a237e;
+            --secondary-blue: #283593;
+            --accent-yellow: #ffd600;
+            --light-yellow: #fff9c4;
+            --dark-yellow: #f57f17;
+            --light-blue: #e8eaf6;
+            --white: #ffffff;
+            --black: #212121;
+            --gray: #757575;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER PREMIUM ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: var(--transition);
+            border-bottom: 3px solid var(--accent-yellow);
+        }
+
+        .header.scrolled {
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+        }
+
+        .logo-img {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-yellow);
+            font-size: 28px;
+            font-weight: 900;
+            box-shadow: 0 10px 25px rgba(26, 35, 126, 0.25);
+            border: 3px solid var(--accent-yellow);
+            transition: var(--transition);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .school-name {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .school-acronym {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 38px;
+            font-weight: 900;
+            color: var(--primary-blue);
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        .school-fullname {
+            font-size: 12px;
+            color: var(--gray);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* Menu Hamburger */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 40px;
+            height: 30px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            display: block;
+            height: 4px;
+            width: 100%;
+            background: var(--primary-blue);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 9px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(9px, -9px);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 15px;
+            position: relative;
+            padding: 12px 0;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: var(--accent-yellow);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--accent-yellow), var(--dark-yellow));
+            color: var(--primary-blue);
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(255, 214, 0, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(255, 214, 0, 0.4);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding: 220px 0 180px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0a1452 100%);
+            position: relative;
+            overflow: hidden;
+            margin-top: 100px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 214, 0, 0.15) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4.5rem;
+            color: var(--white);
+            margin-bottom: 35px;
+            line-height: 1.1;
+            font-weight: 900;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--accent-yellow), var(--light-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 60px;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 22px 50px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 17px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-yellow), var(--dark-yellow));
+            color: var(--primary-blue);
+            box-shadow: 0 12px 35px rgba(255, 214, 0, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 45px rgba(255, 214, 0, 0.45);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 3px solid var(--accent-yellow);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 214, 0, 0.2);
+            transform: translateY(-6px);
+        }
+
+        /* ===== STATUS BAR ===== */
+        .status-bar {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 30px 50px;
+            border-radius: var(--radius);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin: -100px auto 60px;
+            max-width: 1300px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .status-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .status-label {
+            font-size: 13px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .status-value {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .gps-button {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .gps-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        /* ===== PENSÉES SECTION ===== */
+        .thoughts-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            font-weight: 900;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent-yellow), var(--dark-yellow));
+            border-radius: 3px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.3rem;
+            max-width: 750px;
+            margin: 0 auto 80px;
+        }
+
+        .thoughts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 50px;
+            margin-top: 80px;
+        }
+
+        .thought-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 50px 45px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 6px solid var(--accent-yellow);
+            cursor: pointer;
+        }
+
+        .thought-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.18);
+        }
+
+        .thought-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+            color: var(--accent-yellow);
+        }
+
+        /* ===== ACCÈS RAPIDE ===== */
+        .quick-access {
+            padding: 100px 0;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 70px;
+        }
+
+        .quick-card {
+            background: linear-gradient(135deg, var(--light-blue), #e3e8ff);
+            border-radius: var(--radius);
+            padding: 45px 35px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        .quick-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 36px;
+            color: var(--accent-yellow);
+        }
+
+        .quick-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .quick-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--secondary-blue);
+            font-weight: 700;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .quick-card:hover .quick-link {
+            gap: 20px;
+            color: var(--accent-yellow);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-blue), #0a1452);
+            color: var(--white);
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            padding: 0 40px;
+        }
+
+        .footer-column h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            margin-bottom: 35px;
+            color: var(--accent-yellow);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 18px;
+        }
+
+        .footer-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-yellow);
+            transform: translateX(10px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 60px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdbdbd;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 1.2s ease-out forwards;
+        }
+
+        .delay-1 { animation-delay: 0.3s; opacity: 0; }
+        .delay-2 { animation-delay: 0.6s; opacity: 0; }
+        .delay-3 { animation-delay: 0.9s; opacity: 0; }
+        .delay-4 { animation-delay: 1.2s; opacity: 0; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 350px;
+                height: 100vh;
+                background: var(--glass);
+                backdrop-filter: blur(30px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 40px;
+                transition: var(--transition);
+                padding: 80px 50px;
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .status-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo-section" onclick="window.location.href='index.html'">
+                <div class="logo-img">CMPB</div>
+                <div class="school-name">
+                    <div class="school-acronym">CMPB</div>
+                    <div class="school-fullname">COLLÈGE MÉTHODISTE DE PUITS-BLAIN</div>
+                </div>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="active">Accueil</a>
+                <a href="inscription.html">Inscriptions</a>
+                <a href="contact.html">Contact</a>
+                <a href="localisation.html">Localisation</a>
+                <button class="cta-button" onclick="window.location.href='localisation.html'">
+                    <i class="fas fa-map-marker-alt"></i> Localiser
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title animate">
+                L'Excellence <span>Académique</span><br>
+                Au Service des <span>Valeurs Humaines</span>
+            </h1>
+            <p class="hero-subtitle animate delay-1">
+                Depuis 1985, le Collège Méthodiste de Puits-Blain allie rigueur académique 
+                et développement spirituel pour former des citoyens éclairés.
+            </p>
+            <div class="hero-buttons">
+                <a href="inscription.html" class="btn-primary animate delay-2">
+                    <i class="fas fa-file-signature"></i> S'inscrire
+                </a>
+                <a href="localisation.html" class="btn-secondary animate delay-3">
+                    <i class="fas fa-directions"></i> Venir au Campus
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATUS BAR -->
+    <div class="container">
+        <div class="status-bar animate">
+            <div class="status-item">
+                <div class="status-label">Statut École</div>
+                <div class="status-value" id="schoolStatus">
+                    <i class="fas fa-check-circle"></i> Ouverte
+                </div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">Heure Locale</div>
+                <div class="status-value" id="currentTime">
+                    <i class="fas fa-clock"></i> Chargement...
+                </div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">Trouver l'École</div>
+                <button class="gps-button" onclick="window.location.href='localisation.html'">
+                    <i class="fas fa-map-marked-alt"></i> Ouvrir GPS
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PENSÉES SECTION -->
+    <section class="thoughts-section">
+        <div class="container">
+            <h2 class="section-title animate">Notre Philosophie Éducative</h2>
+            <p class="section-subtitle animate delay-1">
+                Des principes fondamentaux qui guident notre action pédagogique.
+            </p>
+            
+            <div class="thoughts-grid">
+                <div class="thought-card animate delay-1" onclick="window.location.href='apropos.html'">
+                    <div class="thought-icon"><i class="fas fa-brain"></i></div>
+                    <h3 class="thought-title">Développer l'Esprit Critique</h3>
+                    <p class="thought-text">
+                        "Nous enseignons à nos élèves non seulement quoi penser, 
+                        mais surtout comment penser."
+                    </p>
+                </div>
+                
+                <div class="thought-card animate delay-2" onclick="window.location.href='apropos.html'">
+                    <div class="thought-icon"><i class="fas fa-heart"></i></div>
+                    <h3 class="thought-title">Cultiver l'Empathie</h3>
+                    <p class="thought-text">
+                        "L'intelligence émotionnelle est aussi importante que 
+                        l'intelligence académique."
+                    </p>
+                </div>
+                
+                <div class="thought-card animate delay-3" onclick="window.location.href='apropos.html'">
+                    <div class="thought-icon"><i class="fas fa-seedling"></i></div>
+                    <h3 class="thought-title">Croître Ensemble</h3>
+                    <p class="thought-text">
+                        "Chaque élève est unique et possède des talents spécifiques."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACCÈS RAPIDE -->
+    <section class="quick-access">
+        <div class="container">
+            <h2 class="section-title animate">Accès Direct</h2>
+            <p class="section-subtitle animate delay-1">
+                Accédez rapidement aux services essentiels.
+            </p>
+            
+            <div class="quick-grid">
+                <a href="inscription.html" class="quick-card animate delay-1">
+                    <div class="quick-icon"><i class="fas fa-file-contract"></i></div>
+                    <h3 class="quick-title">Inscriptions</h3>
+                    <p class="quick-desc">Procédures d'inscription pour l'année 2026-2027.</p>
+                    <span class="quick-link">Accéder <i class="fas fa-arrow-right"></i></span>
+                </a>
+                
+                <a href="contact.html" class="quick-card animate delay-2">
+                    <div class="quick-icon"><i class="fas fa-address-book"></i></div>
+                    <h3 class="quick-title">Contact</h3>
+                    <p class="quick-desc">Contactez-nous pour toute question.</p>
+                    <span class="quick-link">Contacter <i class="fas fa-arrow-right"></i></span>
+                </a>
+                
+                <a href="localisation.html" class="quick-card animate delay-3">
+                    <div class="quick-icon"><i class="fas fa-compass"></i></div>
+                    <h3 class="quick-title">Localisation</h3>
+                    <p class="quick-desc">Itinéraires et plan d'accès.</p>
+                    <span class="quick-link">Localiser <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CMPB</h3>
+                    <p style="color: #e0e0e0;">Le Collège Méthodiste de Puits-Blain 20 #22</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Navigation</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                        <li><a href="inscription.html"><i class="fas fa-chevron-right"></i> Inscriptions</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                        <li><a href="localisation.html"><i class="fas fa-chevron-right"></i> Localisation</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Coordonnées</h3>
+                    <ul class="footer-links">
+                        <li><a href="localisation.html"><i class="fas fa-map-marker-alt"></i> Voir sur la carte</a></li>
+                        <li><a href="contact.html"><i class="fas fa-phone"></i> +33 1 23 45 67 89</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope"></i> contact@cmpb.edu</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 Collège Méthodiste de Puits-Blain (CMPB). Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Hamburger
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Heure en temps réel
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').innerHTML = 
+                `<i class="fas fa-clock"></i> ${now.toLocaleTimeString('fr-FR')}`;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Statut école
+        function updateSchoolStatus() {
+            const now = new Date();
+            const day = now.getDay();
+            const hour = now.getHours();
+            const status = document.getElementById('schoolStatus');
+            
+            if (day >= 1 && day <= 5 && hour >= 8 && hour < 17) {
+                status.innerHTML = '<i class="fas fa-check-circle"></i> Ouverte';
+                status.style.color = '#2E7D32';
+            } else {
+                status.innerHTML = '<i class="fas fa-times-circle"></i> Fermée';
+                status.style.color = '#C62828';
+            }
+        }
+        setInterval(updateSchoolStatus, 60000);
+        updateSchoolStatus();
+    </script>
+</body>
+</html>
